@@ -10,7 +10,7 @@
   "heure_envoi_locale": 12,
   "crapauduc_a_poser": false,
   "especes_cibles": ["Rana dalmatina", "Bufo spinosus", "Triturus marmoratus", "Salamandra salamandra"],
-  "lien_saisie": "https://biodiv-occitanie.fr/",
+  "lien_saisie": "https://www.faune-occitanie.org/",
   "canaux": {
     "ntfy_topic": "nbio-amphiwatch-bouconne-31",
     "discord_webhook_secret": null,
