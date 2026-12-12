@@ -1,0 +1,72 @@
+name: AmphiWatch V2
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: "Forcer l'évaluation hors créneau horaire (true/false)"
+        required: false
+        default: "false"
+      dry_run:
+        description: "Mode simulation sans envoi (true/false)"
+        required: false
+        default: "true"
+
+jobs:
+  valider-et-tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests tzdata
+      - run: python validate_config.py
+      - run: python -m unittest test_robot.py
+
+  executer-veille:
+    needs: valider-et-tester
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: branche-donnees
+          path: data_branch
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests tzdata
+
+      - name: Exécuter AmphiWatch
+        env:
+          FORCE_RUN: ${{ inputs.force_run == 'true' && '1' || '0' }}
+          DRY_RUN: ${{ inputs.dry_run == 'true' && '1' || '0' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          DEST_BOUCONNE_31: ${{ secrets.DEST_BOUCONNE_31 }}
+          DISCORD_ANA_CEN_09: ${{ secrets.DISCORD_ANA_CEN_09 }}
+        run: python robot.py
+
+      - name: Sauvegarder l'état (commit uniquement si modifié ou > 30 jours)
+        working-directory: ./data_branch
+        run: |
+          git config user.name "AmphiWatch Bot"
+          git config user.email "actions@github.com"
+          git add etat_amphiwatch.json
+          LAST_TS=$(git log -1 --format=%ct 2>/dev/null || echo 0)
+          NOW_TS=$(date +%s)
+          AGE_JOURS=$(( (NOW_TS - LAST_TS) / 86400 ))
+          if ! git diff --cached --quiet; then
+            git commit -m "État AmphiWatch $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push origin branche-donnees
+          elif [ "$AGE_JOURS" -ge 30 ]; then
+            git commit --allow-empty -m "Maintien actif cron (< 60j) $(date -u +'%Y-%m-%d')"
+            git push origin branche-donnees
+          else
+            echo "Aucun changement et dernier commit < 30j : pas de commit superflu."
+          fi

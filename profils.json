@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "version": "2.0",
+    "licence_code": "AGPL-3.0",
+    "licence_donnees": "CC-BY-SA-4.0",
+    "auteur": "Nature Biodynamics",
+    "source_meteo": "Open-Meteo (/v1/forecast, best_match, CC BY 4.0)"
+  },
+  "psychologie_defaut": {
+    "cooldown_alerte_heures": 48,
+    "nuits_calmes_pour_fin_episode": 2,
+    "heartbeat_silence_jours": 14,
+    "heartbeat_uniquement_avant_premier_episode": true,
+    "envoyer_fin_episode": true
+  },
+  "profils": {
+    "plaine_printemps": {
+      "description": "Amphibiens migrateurs de plaine (Bufo spinosus/bufo, Rana dalmatina, Triturus marmoratus, Lissotriton helveticus)",
+      "saison": {
+        "debut_preparation": "12-01",
+        "debut_veille": "01-10",
+        "fin_veille": "04-30",
+        "fin_fenetre_impatience": "03-15",
+        "duree_jour_min_h": 9.0
+      },
+      "seuils": {
+        "t_moy_3j_min_degel": 4.0,
+        "modere": {
+          "t_crepuscule_min": 5.0,
+          "t_nuit_min_veto": 2.0,
+          "pluie_soiree_min_mm": 0.5,
+          "pluie_48h_humide_mm": 3.0,
+          "hr_soiree_min_pct": 80,
+          "hr_avec_pluie_min_pct": 70,
+          "vent_max_kmh": 35.0,
+          "pluie_fin_nuit_min_mm": 2.0
+        },
+        "pic_majeur": {
+          "t_moy_3j_min": 5.0,
+          "t_crepuscule_min": 7.0,
+          "t_crepuscule_max_optimal": 16.0,
+          "pluie_soiree_min_mm": 2.0,
+          "pluie_24h_max_deluge_mm": 25.0,
+          "hr_soiree_min_pct": 85,
+          "vent_max_kmh": 25.0
+        }
+      }
+    },
+    "piemont_montagne_printemps": {
+      "description": "Piémont et moyenne montagne (Rana temporaria, Bufo spinosus, Salamandra salamandra)",
+      "saison": {
+        "debut_preparation": "12-01",
+        "debut_veille": "01-10",
+        "fin_veille": "05-15",
+        "fin_fenetre_impatience": "03-31",
+        "duree_jour_min_h": 9.0
+      },
+      "seuils": {
+        "t_moy_3j_min_degel": 3.5,
+        "modere": {
+          "t_crepuscule_min": 4.5,
+          "t_nuit_min_veto": 1.5,
+          "pluie_soiree_min_mm": 0.5,
+          "pluie_48h_humide_mm": 3.0,
+          "hr_soiree_min_pct": 80,
+          "hr_avec_pluie_min_pct": 70,
+          "vent_max_kmh": 35.0,
+          "pluie_fin_nuit_min_mm": 2.0
+        },
+        "pic_majeur": {
+          "t_moy_3j_min": 4.5,
+          "t_crepuscule_min": 6.5,
+          "t_crepuscule_max_optimal": 15.0,
+          "pluie_soiree_min_mm": 2.0,
+          "pluie_24h_max_deluge_mm": 25.0,
+          "hr_soiree_min_pct": 85,
+          "vent_max_kmh": 25.0
+        }
+      }
+    },
+    "salamandre_automne": {
+      "description": "Activité nocturne automnale (Salamandra salamandra, pics pluvieux frais)",
+      "saison": {
+        "debut_preparation": null,
+        "debut_veille": "09-15",
+        "fin_veille": "12-15",
+        "fin_fenetre_impatience": "10-31",
+        "duree_jour_min_h": 0.0
+      },
+      "seuils": {
+        "t_moy_3j_min_degel": 2.0,
+        "modere": {
+          "t_crepuscule_min": 4.0,
+          "t_nuit_min_veto": 1.0,
+          "pluie_soiree_min_mm": 1.0,
+          "pluie_48h_humide_mm": 5.0,
+          "hr_soiree_min_pct": 85,
+          "hr_avec_pluie_min_pct": 80,
+          "vent_max_kmh": 30.0,
+          "pluie_fin_nuit_min_mm": 2.5
+        },
+        "pic_majeur": {
+          "t_moy_3j_min": 4.0,
+          "t_crepuscule_min": 7.0,
+          "t_crepuscule_max_optimal": 14.0,
+          "pluie_soiree_min_mm": 3.0,
+          "pluie_24h_max_deluge_mm": 30.0,
+          "hr_soiree_min_pct": 90,
+          "vent_max_kmh": 20.0
+        }
+      }
+    },
+    "mediterraneen_chaud": {
+      "description": "Espèces thermophiles nocturnes (Pelobates cultripes, Epidalea calamita, Hyla meridionalis)",
+      "saison": {
+        "debut_preparation": null,
+        "debut_veille": "02-15",
+        "fin_veille": "05-31",
+        "fin_fenetre_impatience": "04-15",
+        "duree_jour_min_h": 10.0
+      },
+      "seuils": {
+        "t_moy_3j_min_degel": 7.0,
+        "modere": {
+          "t_crepuscule_min": 9.0,
+          "t_nuit_min_veto": 6.0,
+          "pluie_soiree_min_mm": 1.0,
+          "pluie_48h_humide_mm": 4.0,
+          "hr_soiree_min_pct": 80,
+          "hr_avec_pluie_min_pct": 75,
+          "vent_max_kmh": 30.0,
+          "pluie_fin_nuit_min_mm": 2.0
+        },
+        "pic_majeur": {
+          "t_moy_3j_min": 9.0,
+          "t_crepuscule_min": 10.0,
+          "t_crepuscule_max_optimal": 18.0,
+          "pluie_soiree_min_mm": 3.0,
+          "pluie_24h_max_deluge_mm": 30.0,
+          "hr_soiree_min_pct": 85,
+          "vent_max_kmh": 20.0
+        }
+      }
+    }
+  }
+}

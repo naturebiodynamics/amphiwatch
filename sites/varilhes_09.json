@@ -1,0 +1,20 @@
+{
+  "id": "varilhes_09",
+  "nom": "Varilhes - Piémont ariégeois (09)",
+  "actif": false,
+  "lat": 43.05,
+  "lon": 1.63,
+  "timezone": "Europe/Paris",
+  "profil": "piemont_montagne_printemps",
+  "langue": "fr",
+  "heure_envoi_locale": 12,
+  "crapauduc_a_poser": true,
+  "especes_cibles": ["Rana temporaria", "Bufo spinosus", "Salamandra salamandra"],
+  "lien_saisie": "https://geonature.ariegenature.fr/",
+  "canaux": {
+    "ntfy_topic": "nbio-amphiwatch-varilhes-09",
+    "discord_webhook_secret": "DISCORD_ANA_CEN_09",
+    "email_secret": null
+  },
+  "overrides": {}
+}
