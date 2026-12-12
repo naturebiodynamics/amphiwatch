@@ -8,11 +8,11 @@ on:
       force_run:
         description: "Forcer l'évaluation hors créneau horaire (true/false)"
         required: false
-        default: "false"
+        default: "true"
       dry_run:
         description: "Mode simulation sans envoi (true/false)"
         required: false
-        default: "true"
+        default: "false"
 
 jobs:
   valider-et-tester:
