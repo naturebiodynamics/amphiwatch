@@ -1,8 +1,8 @@
-name: AmphiWatch V2
+name: AmphiWatch
 
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 11 * * *'
   workflow_dispatch:
     inputs:
       force_run:
