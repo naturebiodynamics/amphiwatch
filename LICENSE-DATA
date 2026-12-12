@@ -1,0 +1,19 @@
+AmphiWatch — Licence des données, profils et documentation
+Copyright (c) 2026 Nature Biodynamics
+
+Les fichiers suivants sont mis à disposition selon les termes de la licence
+Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International
+(CC BY-SA 4.0) :
+
+- profils.json
+- i18n.json
+- sites/*.json
+- README.md
+- METHODOLOGIE_SEUILS.md
+
+Résumé de la licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+Texte juridique complet : https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt
+
+Attribution requise : « Nature Biodynamics — Projet AmphiWatch ».
+Le code source (*.py, .github/workflows/*) reste régi par la licence GNU AGPL-3.0
+(voir le fichier LICENSE).

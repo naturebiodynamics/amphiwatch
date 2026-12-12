@@ -1,0 +1,21 @@
+name: Validation PR Sites & Seuils
+
+on:
+  pull_request:
+    paths:
+      - 'sites/**'
+      - 'profils.json'
+      - 'i18n.json'
+      - '*.py'
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests tzdata
+      - run: python validate_config.py
+      - run: python -m unittest test_robot.py

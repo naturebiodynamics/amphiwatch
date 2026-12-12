@@ -1,0 +1,74 @@
+{
+  "fr": {
+    "titres": {
+      "ALERTE_MODEREE": "🐸 [{nom}] Conditions favorables — Migration probable",
+      "PIC_MAJEUR": "🚨🐸 [{nom}] PIC MAJEUR attendu — Mobilisation recommandée",
+      "ESCALADE_PIC_MAJEUR": "🚨🐸 [{nom}] Renforcement en PIC MAJEUR",
+      "FIN_EPISODE": "⏸️ [{nom}] Accalmie confirmée — Fin d'épisode",
+      "HEARTBEAT_CALME": "ℹ️ [{nom}] Point veille : calme prolongé (robot actif)",
+      "PREPARATION": "🛠️ [{nom}] Préparation saison — Pose des dispositifs",
+      "OUVERTURE": "🐸 [{nom}] Ouverture de la veille AmphiWatch",
+      "CLOTURE": "🌿 [{nom}] Clôture de la veille saisonnière"
+    },
+    "ce_soir": "Ce soir (J0)",
+    "demain_soir": "Demain soir (J+1)",
+    "ligne_metriques": "- {label} ({date}, coucher {coucher}, jour {jour_h}h) — Niv. {niv}/2 : {motif}\n  T° crép. {t_crep}°C (min {t_min}°C, dégel 3j {t3j}°C) | Pluie soir {pluie} mm (fin nuit {pluie_fin} mm, 48h {pluie_48h} mm) | HR {hr}% | Vent max {vent} km/h",
+    "motifs": {
+      "photoperiode": "Durée du jour insuffisante ({jour_h}h < {seuil}h)",
+      "degel": "Dégel 3j insuffisant (min {t3j}°C < {seuil}°C)",
+      "froid": "Soirée trop fraîche ({t_crep}°C, min {t_min}°C)",
+      "vent": "Vent trop fort ({vent} km/h > {seuil} km/h)",
+      "pic": "PIC MAJEUR : douceur + pluie active + forte humidité + vent calme",
+      "favorable": "Conditions favorables (douceur + humidité/pluie en soirée)",
+      "matin": "Pluie prévue en fin de nuit ({pluie_fin} mm) : risque de traversées à l'aube",
+      "sec": "Trop sec (pluie soirée {pluie} mm, HR {hr}%)"
+    },
+    "action_soir": "Action suggérée : créneau critique dans les 3 à 4 h suivant le coucher du soleil (patrouille / relevé de seaux).",
+    "action_matin": "Action suggérée : pluie en fin de nuit — vigilance accrue au lever du jour (trafic matinal).",
+    "anti_spam": "Anti-fatigue : aucun autre message durant cet épisode sauf escalade en Pic Majeur.",
+    "securite": "Déontologie & sécurité : indicateur météo probabiliste (complète le terrain). Espèces protégées : intervention uniquement en cadre autorisé/sauvetage d'urgence, gilet haute visibilité, lampe, mains propres et humides.",
+    "heartbeat_msg": "Robot actif : seuils météo non réunis sur les {jours} derniers jours.",
+    "fin_msg": "Deux soirées consécutives sous seuil confirmées. Retour en veille silencieuse.",
+    "prep_msg": "Fenêtre de préparation ouverte ({debut}). Planifiez la pose des filets/crapauducs avant le démarrage.",
+    "ouverture_msg": "Veille active jusqu'au {fin} (profil : {profil}). Un point calme partira tous les {hb} j tant que le 1er épisode n'a pas eu lieu.",
+    "cloture_msg": "Fin de veille saisonnière ({nb} épisode(s) signalé(s)). Mise en pause jusqu'à la prochaine saison.",
+    "saisie": "Saisie terrain : {url}",
+    "pied": "Propulsé par AmphiWatch (Nature Biodynamics, AGPL-3.0 / CC BY-SA 4.0) — Météo : Open-Meteo (CC BY 4.0)."
+  },
+  "en": {
+    "titres": {
+      "ALERTE_MODEREE": "🐸 [{nom}] Favourable conditions — Migration likely",
+      "PIC_MAJEUR": "🚨🐸 [{nom}] MAJOR PEAK expected — Mobilisation advised",
+      "ESCALADE_PIC_MAJEUR": "🚨🐸 [{nom}] Escalation to MAJOR PEAK",
+      "FIN_EPISODE": "⏸️ [{nom}] Calm confirmed — End of spell",
+      "HEARTBEAT_CALME": "ℹ️ [{nom}] Status check: quiet spell (monitor active)",
+      "PREPARATION": "🛠️ [{nom}] Season prep — Drift-fence setup reminder",
+      "OUVERTURE": "🐸 [{nom}] AmphiWatch seasonal watch started",
+      "CLOTURE": "🌿 [{nom}] Seasonal watch closed"
+    },
+    "ce_soir": "Tonight (D0)",
+    "demain_soir": "Tomorrow night (D+1)",
+    "ligne_metriques": "- {label} ({date}, sunset {coucher}, day {jour_h}h) — Lvl {niv}/2: {motif}\n  Dusk T {t_crep}°C (min {t_min}°C, 3d thaw {t3j}°C) | Eve rain {pluie} mm (late night {pluie_fin} mm, 48h {pluie_48h} mm) | RH {hr}% | Wind max {vent} km/h",
+    "motifs": {
+      "photoperiode": "Daylength below threshold ({jour_h}h < {seuil}h)",
+      "degel": "3-day thaw insufficient (min {t3j}°C < {seuil}°C)",
+      "froid": "Evening too cold ({t_crep}°C, min {t_min}°C)",
+      "vent": "Wind too strong ({vent} km/h > {seuil} km/h)",
+      "pic": "MAJOR PEAK: mild + active rain + high humidity + calm wind",
+      "favorable": "Favourable conditions (mild + evening rain/moisture)",
+      "matin": "Late-night rain ({pluie_fin} mm): dawn crossing risk during morning commute",
+      "sec": "Too dry (evening rain {pluie} mm, RH {hr}%)"
+    },
+    "action_soir": "Suggested action: peak movement expected in the 3–4 hours after sunset.",
+    "action_matin": "Suggested action: late-night rain forecast — watch out for dawn crossings.",
+    "anti_spam": "Anti-fatigue: no further alerts during this spell unless upgraded to Major Peak.",
+    "securite": "Ethics & safety: probabilistic weather indicator (does not replace field judgement). Protected wildlife: authorised/emergency rescue only, hi-vis vest, torch, clean wet hands.",
+    "heartbeat_msg": "Monitor running normally: thresholds were not met in the past {jours} days.",
+    "fin_msg": "Two consecutive quiet nights confirmed. Returning to silent watch.",
+    "prep_msg": "Preparation window opened ({debut}). Plan barrier/bucket installation ahead of season.",
+    "ouverture_msg": "Daily watch active until {fin} (profile: {profil}). Quiet check-in every {hb} days until the 1st spell.",
+    "cloture_msg": "Watch closed ({nb} spell(s) alerted). Pausing until next season.",
+    "saisie": "Field records: {url}",
+    "pied": "Powered by AmphiWatch (Nature Biodynamics, AGPL-3.0 / CC BY-SA 4.0) — Weather: Open-Meteo (CC BY 4.0)."
+  }
+}
